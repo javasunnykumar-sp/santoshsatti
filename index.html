@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santosh Satti — Application &amp; AWS Cloud Architecture</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-subtle: #f3f1ec;
+      --ink: #161a1d;
+      --ink-muted: #4b5563;
+      --ink-soft: #6b7280;
+      --accent: #0f4c5c;
+      --accent-soft: #e6f0f2;
+      --border: #e5e2dc;
+      --max-w: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .hero {
+      padding: 72px 0 60px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.5vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 650;
+      margin-bottom: 20px;
+      max-width: 24ch;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin-bottom: 16px;
+    }
+
+    .body-copy {
+      color: var(--ink-muted);
+      max-width: 66ch;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.015em;
+      font-weight: 620;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+
+    /* Dual Lens Grid */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Principles List */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .principle-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .principle-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .principle-item h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .principle-item p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Selected Work */
+    .work-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .work-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-size: 17px;
+      font-weight: 620;
+      color: var(--ink);
+    }
+
+    .work-context {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .work-row p {
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Credentials & Connect */
+    .creds-box {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .links-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 48px 0;
+      }
+      .hero {
+        padding: 52px 0 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">Santosh Satti</div>
+      <nav aria-label="Primary">
+        <a href="#drive">How I Work</a>
+        <a href="#dual-lens">App &times; AWS</a>
+        <a href="#patterns">Field Notes</a>
+        <a href="#connect">Notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Architecture Notes &amp; Craft</div>
+        <h1>Technology still pulls me in every day—not as a checklist, but as a craft.</h1>
+        <p class="lead">
+          I&rsquo;m Santosh Satti. Over 25+ years in software and architecture, the part that keeps me energized is sitting with a genuinely messy problem, seeing how application behavior and cloud infrastructure shape each other, and turning ambiguity into a clean, working system.
+        </p>
+        <p class="body-copy">
+          I care deeply about owning problems end to end without waiting to be told what comes next—from early technical discovery and scoping to architecture governance, rapid prototyping, and production delivery.
+        </p>
+      </div>
+    </section>
+
+    <section id="drive">
+      <div class="container">
+        <h2>How I Think &amp; Build</h2>
+        <p class="section-intro">
+          Frameworks and buzzwords shift constantly. Good architecture holds up when the underlying boundaries, data models, and operational trade-offs are honest.
+        </p>
+        <div class="principles">
+          <div class="principle-item">
+            <div class="principle-num">01</div>
+            <h3>Language &amp; Stack Agnostic</h3>
+            <p>
+              I pick tools that fit the problem and team—working hands-on across React.js, Python, Node.js, Java/Spring Boot, relational databases (PostgreSQL, MySQL), and DynamoDB (alongside foundational .NET training and personal PHP/WordPress builds).
+            </p>
+          </div>
+          <div class="principle-item">
+            <div class="principle-num">02</div>
+            <h3>Practical AI &amp; Fast Loops</h3>
+            <p>
+              I build GenAI and RAG solutions on Amazon Bedrock, use AWS AI-DLC workflows (v1 &amp; v2) in delivery and proposals, prototype PoCs/MVPs/hackathons with Claude Code, and keep working familiarity with AWS Transform, Kiro, Agentic AI, and MCP.
+            </p>
+          </div>
+          <div class="principle-item">
+            <div class="principle-num">03</div>
+            <h3>Clarity Before Complexity</h3>
+            <p>
+              Whether shaping an initial technical scope, running architecture reviews, or mentoring engineers, I value clear contracts, sensible guardrails, and systems a team can actually operate and evolve.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dual-lens">
+      <div class="container">
+        <h2>Where Application Meets AWS Cloud</h2>
+        <p class="section-intro">
+          Treating application architecture and cloud architecture as separate silos creates blind spots. Looking at both together makes systems simpler, safer, and more cost-aware.
+        </p>
+        <div class="dual-grid">
+          <div class="card">
+            <span class="card-tag">Application &amp; Data Lens</span>
+            <h3>Domain Boundaries, State &amp; Interfaces</h3>
+            <p>
+              Coming up through full-stack and backend engineering, I focus on how services communicate, where state lives, how relational and NoSQL data stores behave under real load, and how APIs stay clean as products grow.
+            </p>
+            <p>
+              That application grounding keeps architecture honest—especially when integrating AI/RAG or event-driven workflows into existing software.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-tag">AWS Cloud Lens</span>
+            <h3>Resilience, Cost &amp; Operational Reality</h3>
+            <p>
+              With deep AWS architecture and solutioning experience (alongside Azure and GCP), I shape cloud designs around security, reliability, disaster recovery, infrastructure as code, and real-world cost trade-offs.
+            </p>
+            <p>
+              When application design and AWS infrastructure are aligned early, teams avoid expensive retrofits and brittle deployments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns">
+      <div class="container">
+        <h2>Selected Problem Patterns</h2>
+        <p class="section-intro">
+          A few snapshots of the kinds of real-world problems I&rsquo;ve worked on over the years.
+        </p>
+        <div class="work-list">
+          <div class="work-row">
+            <div class="work-top">
+              <div class="work-title">Dual-Sided B2C &amp; B2B Digital Platforms</div>
+              <div class="work-context">Product &amp; Platform Leadership</div>
+            </div>
+            <p>
+              Shaped end-to-end architecture, integration boundaries, scalability roadmaps, and engineering standards for a global B2C and B2B tourism and experience platform across web, mobile, AR, and VR—while mentoring 27+ engineers.
+            </p>
+          </div>
+          <div class="work-row">
+            <div class="work-top">
+              <div class="work-title">Cloud, Data &amp; Bedrock AI Solutions</div>
+              <div class="work-context">Enterprise &amp; Advisory Architecture</div>
+            </div>
+            <p>
+              Designed AWS-native data lakes/analytics (Glue, Athena, Step Functions, OpenSearch), RAG and conversational AI systems on Amazon Bedrock, and cloud/migration architectures across AWS, Azure, and GCP.
+            </p>
+          </div>
+          <div class="work-row">
+            <div class="work-top">
+              <div class="work-title">Discovery-to-Delivery Acceleration</div>
+              <div class="work-context">Technical Scoping &amp; Execution</div>
+            </div>
+            <p>
+              Partnered from initial technical discovery through scoping, SoWs, PoCs, and ~3-month delivery cycles—helping teams move from rough ideas to working systems without losing sight of governance or business fit.
+            </p>
+          </div>
+        </div>
+
+        <div class="creds-box">
+          <strong>AWS Credentials:</strong> AWS Certified Solutions Architect &ndash; Associate &bull; AWS Certified Cloud Practitioner
+        </div>
+      </div>
+    </section>
+
+    <section id="connect">
+      <div class="container">
+        <h2>Comparing Notes</h2>
+        <p class="section-intro">
+          If you enjoy talking shop about application architecture, AWS system design, data/AI workflows, or untangling tough technical problems, I&rsquo;m always glad to compare notes.
+        </p>
+        <div class="links-row">
+          <a href="mailto:java.sunny.kumar@gmail.com">java.sunny.kumar@gmail.com</a>
+          <a href="https://www.linkedin.com/in/spsantoshkumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/spsantoshkumar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Santosh Satti &bull; Hyderabad, India
+    </div>
+  </footer>
+</body>
+</html>
